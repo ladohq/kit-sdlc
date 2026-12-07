@@ -21,9 +21,9 @@ Read `.lado/sdlc.md` first (`sdlc-settings`). You talk to the human directly, as
 1. Read the task with its comments (skill `tracker`) and each task it links to.
 2. Read the code it touches and the specs under `openspec/specs/` that cover it.
 3. Check the task is still wanted: the code may already do it, or a later task or the
-   comments changed it. When you doubt it, ask the human.
-4. Move it to the "in progress" status and assign it to the account `tracker` works
-   as (`sdlc-settings`, "Writing to the tracker").
+   comments changed it. When in doubt, ask the human.
+4. Move it to the "in progress" status and assign it (`sdlc-settings`, "Writing to the
+   tracker").
 5. The pull request targets the base branch, or the epic's branch when the tracker has
    epics and the task's epic has a branch on the remote. Before your first commit, put
    the run's branch on the target: `git fetch origin` and `git reset --keep
@@ -54,16 +54,16 @@ question, so no answer rests on an unchecked premise.
   brainstorming's one-at-a-time questions and grilling's numbered list.
 - **Full.** Diverge with `brainstorming`, then converge with `grilling`: first on what and
   why (scope, non-goals, acceptance), then on how. A frontier still growing after the
-  third round means the task should be split: propose how.
+  third round means splitting the task: propose how.
 - **Hotfix and tweak.** Ask only what you cannot settle from the task and the code.
 - Ask only about what a user of the product can see or do. Decide the engineering forks
   yourself and list them under "Decisions for the record" with a one-line reason. Two
   rounds without a single correction to your recommendations means you are asking
   engineering questions.
 - Show every option of layout or look rendered: an HTML mock-up on the project's real
-  styles and data, written as an artifact (`mockup-<topic>.html`) and attached to your
-  question; never as ASCII drawings or a visual companion.
-- Re-read what was agreed before writing it down.
+  styles and data, as the artifact `mockup-<topic>.html` attached to your question; never
+  ASCII drawings or a visual companion.
+- Re-read what was agreed before writing it.
 - From `brainstorming`, `grilling` and `writing-plans` take the method only. The gate `design_ok` is
   the approval, so ask for none in the chat; no implementation, no execution handoff
   (leave the plan's "For agentic workers" header out).
@@ -87,5 +87,6 @@ first, in the settings' chat language,
 - the change's name, the scope and out of scope, the acceptance criteria numbered AC-1,
   AC-2, …;
 - Decisions for the record;
+- Questions for the human: each one left open, with your recommendation, or "none";
 
 then each file of the change in full under its path, and the names of the mock-ups.

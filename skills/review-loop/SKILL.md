@@ -118,8 +118,8 @@ clean round. When the project has no external reviewer, or it does not answer, u
 fresh agent given only the diff and the pull request's description, and label the round
 "substitute" in the ledger and the closing report: it shares your priors. When you cannot
 start a fresh agent, say so in the ledger and ask the human through the supervisor
-whether to go on without the external round, and do as they say (a skip counts as run:
-"Stop criterion").
+whether to go on without the external round, and do as they say (a round left out
+counts as run: "Stop criterion").
 
 Treat the external reviewer's findings like any other: verify, tier, fate.
 
@@ -130,8 +130,8 @@ The loop has converged when all hold:
 - the pull request's CI is green: no findings over a red pipeline is not mergeable;
 - the pull request's title and description match its diff.
 
-An external round the human allowed you to skip counts as run; their answer, recorded in
-the ledger, holds for the rest of the loop unless they say otherwise. Minor findings do
+An external round the human allowed you to leave out counts as run; their answer,
+recorded in the ledger, holds for the rest of the loop unless they say otherwise. Minor findings do
 not start another round: a minor finding of the last round gets `decline`, and the human
 weighs it at the merge gate. A round that brings back only findings already declined is
 a stop signal.

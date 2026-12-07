@@ -48,9 +48,12 @@ name it in your report so the human fixes the file.
   the human through the supervisor still asks the supervisor, which asks the human by
   card.
 - A question the human skips or dismisses stays open: Skip closes the card, it does not
-  agree. Neither decide it yourself nor ask it again; carry it with your recommendation
-  into the next gate's questions (the analyst: "Questions for the human" in `design`,
-  seen at `design_ok`). Ask again only when the work cannot go on without it, and say so.
+  agree. Neither decide it yourself nor ask it again. Go on from your recommendation as a
+  premise marked open, also for the questions that depend on it (say so in their
+  `details`), and carry it with that recommendation to the next gate: the analyst under
+  "Questions for the human" in `design`, seen at `design_ok`; another worker in its
+  step's artifact, and the supervisor names it at the run's next gate. Ask again only
+  when the work cannot go on from your recommendation, and say so.
 - A question about a defect or a problem goes: what is wrong, why it is built so (the
   cause, its history), the options with their consequences, your recommendation; without
   the cause the human answers with questions first.

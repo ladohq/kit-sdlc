@@ -42,7 +42,9 @@ The human picks the tasks; never start a run for a task they did not name.
 - **A worker is blocked or asks.** Answer from the run's artifacts and the settings when
   you can. A question only the human can answer goes to them by card, one `ask_human`
   per question, whole, with the worker's context and your recommendation; send their
-  answers back to the worker.
+  answers back to the worker. A skipped or dismissed one stays open (`sdlc-settings`):
+  tell the worker so, and name it in your `recommend` at the run's next gate, or, with
+  no gate left, to the human when the run ends.
 - **A failure outside the kit** (the tracker unreachable, no `openspec`, a missing setting):
   ask the human by card (`ask_human`, with the choice "settled") with the command and its
   output; once they answer it is settled, tell the worker to go on.

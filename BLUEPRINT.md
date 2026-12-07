@@ -264,18 +264,18 @@ design. On its first visit it runs the cleanup lens on its own diff before `read
 | Element | Kind | Covers | Why it exists / why nothing simpler |
 |---|---|---|---|
 | `supervisor` | role (lead) | R1, R6, R14, R16 | Starts one run of `task` per tracker task the human names (the run named after its key, converted), in the human's language; answers blocked workers and asks the human the rest by card; gives its advice on the gate's card with `recommend`. |
-| `analyst` | role | R5, R7, R11, R12, R16 | Takes the task in the tracker and runs the design dialogue with the human directly, by card (the other workers reach the human through the supervisor); writes documents only, never code. |
+| `analyst` | role | R5, R7, R11, R12, R14, R16 | Takes the task in the tracker and runs the design dialogue with the human directly, by card (the other workers reach the human through the supervisor); writes documents only, never code. |
 | `developer` | role | R4, R8, R12, R13 | Builds from the approved artifacts with a fresh context; runs the cleanup lens on its diff before the first review; fixes what the review, a rejection or a conflict names. |
 | `reviewer` | role (read-only) | R8, R12, R13 | A fresh look the developer cannot give itself: fixes and cleanups introduce defects (dump §5 pattern 3). `read_only: true`: it shares the worktree with the developer, and the rule is the CLI's, not only the prompt's (R8). |
 | `integrator` | role | R9, R10, R11, R12, R16 | Other rights (archive, merge, tracker writes) and a fresh context after the long review loop; follows the merge routine with its known traps. |
 | `task` | flow | R1, R4 | One run per task; LADO keeps its state, so it resumes after any stop. |
-| `task.design` | work step | R3, R5, R7, R11, R16 | Takes the task ("in progress"; assigns it through `tracker`, or asks the human to), checks it is still relevant (`dropped` otherwise), proposes the scale, writes the openspec change, and for full the design doc and plan; names the target branch (base or epic) and checks `.lado/sdlc.md` is on it, and that the code host's CLI of **Git** runs and is logged in. Reads `build-report` on a return. Produces `design`. |
+| `task.design` | work step | R3, R5, R7, R11, R14, R16 | Takes the task ("in progress"; assigns it through `tracker`, or asks the human to), checks it is still relevant (`dropped` otherwise), proposes the scale, writes the openspec change, and for full the design doc and plan; names the target branch (base or epic) and checks `.lado/sdlc.md` is on it, and that the code host's CLI of **Git** runs and is logged in. Reads `build-report` on a return. Produces `design`. |
 | `task.design_ok` | gate | R5, R6 | Code starts only on the human's approval of scope, scale and design. Reads `design`. |
 | `task.build` | work step | R8, R11, R13 | TDD and the change; the cleanup lens on the first visit; the project's checks; push; the pull request, its link in the tracker, "review" on the last PR; changed or removed existing tests listed in `build-report`. `redesign` when the work needs a scope change. Reads `design`, `ledger`. Produces `build-report`. |
 | `task.review` | work step | R8, R13 | Local review pass, external round with a delta, findings ledger, check against the spec, the closing report with its metrics line on `converged`; `max_visits: 6` (the first local round, a local round after its fixes, up to 2 external rounds and a re-entry after `merge_ok` or `conflicts`; the limit is a rare stop, not a step of an ordinary run). Reads `design`, `build-report`. Produces `ledger`. |
 | `task.merge_ok` | gate | R6, R9, R10 | The archive and the merge to the base branch are hard to undo (stage deploys from it on Clens). Approving means "archive and merge" with the ledger's open findings. Reads `ledger`. |
 | `task.merge` | work step | R3, R9, R10, R11 | Archives the openspec change inside the PR (`openspec-changes`), brings the base in, merges with a merge commit, checks by state, cleans up, does the project's **After the merge** for its target through `tracker` (nothing when the section or its part is missing), and says in its note what it did and did not; `conflicts` back to build when the change cannot be archived (files restored, nothing merged), bringing the target in conflicts in a file other than the changelog (a conflict only in the changelog it resolves itself, keeping both sides, and merges with no second `merge_ok`: R10) or a local check is red for a cause in the work; a red CI after the push leaves the pushed merge: `conflicts` for a cause in the work, the supervisor otherwise. Pushes to the pull request's branch as the developer does. Reads `design`, `ledger`. |
-| `sdlc-settings` | skill | R2, R10, R11, R14, R16 | The format of `.lado/sdlc.md` (with the optional section **After the merge** and its neutral example: comment, status, label, field) and how every role reads it, how every role talks to the human (a question by card, a defect's cause before its options), and the routine of writes to the tracker ("Writing to the tracker"): what the roles ask `tracker` for, by meaning, and what the human does by hand when `tracker` lacks an action; one place instead of five roles. |
+| `sdlc-settings` | skill | R2, R10, R11, R14, R16 | The format of `.lado/sdlc.md` (with the optional section **After the merge** and its neutral example: comment, status, label, field) and how every role reads it, how every role talks to the human (a question by card, one call per question; a skipped one stays open for the next gate; a defect's cause before its options), and the routine of writes to the tracker ("Writing to the tracker"): what the roles ask `tracker` for, by meaning, and what the human does by hand when `tracker` lacks an action; one place instead of five roles. |
 | `openspec-changes` | skill | R3, R9, R16 | How to create, validate and archive a change compatibly with the project's archive (analyst, developer, reviewer, integrator); undoing a pushed archive when a fix after it changes the spec; the change named by its meaning, with its `Task:` line. |
 | `review-loop` | skill | R8, R13 | The human's `pr-converge` routine, provider-neutral: passes, verdicts, ledger, delta comment, stop rule, round caps by scale, closing report with its metrics line, false-green traps; its references hold the review lenses (breadth, precision, cleanup), written in the kit's own words from the review tools the human uses now (session artifact with their texts, round 6), never naming one CLI's commands. Project-specific traps (Clens's `.claude/pr-converge.md`) belong in the project's `.lado/sdlc.md`, not here. |
 | `engineering-rules` | skill | R13 | The history's general lessons (red test first, checks that can fail, evidence as numbers, git safety), shared by developer, reviewer and integrator. |
@@ -293,7 +293,8 @@ Reverse check:
   `task.build`, `review-loop`. R9: `task.merge_ok`, `task.merge`, `openspec-changes`, `git`. R10: `integrator`,
   `task.merge_ok`, `task.merge`, `sdlc-settings`. R11: `analyst`, `task.design`, `task.build`,
   `task.merge`, `tracker`, `sdlc-settings`. R12: the four roles. R13: `engineering-rules`, `review-loop`,
-  `developer`, `reviewer`. R14: `sdlc-settings`, `supervisor`, `analyst`. R15: section 5. R16:
+  `developer`, `reviewer`. R14: `sdlc-settings`, `supervisor`, `analyst`,
+  `task.design`. R15: section 5. R16:
   `sdlc-settings`, `tracker`, `supervisor`, `analyst`, `integrator`, `openspec-changes`.
 
 ## 4. Complexity budget
@@ -305,11 +306,11 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
 | Worker roles (not supervisor) | kit | 4 | 3 / 5 | yellow | R12, R4: the human asked for specialised roles; a run keeps one worker per role, so with three roles the developer would carry the whole review loop's context into archive and merge, and merging and tracker writes are rights the developer does not otherwise need. |
 | Work steps in a flow | flows/task.yaml | 4 | 5 / 8 | green | |
 | Gates in a flow | flows/task.yaml | 2 | 2 / 3 | green | |
-| Words in a role prompt | agents/analyst.md | 799 | 800 / 1500 | green | |
+| Words in a role prompt | agents/analyst.md | 800 | 800 / 1500 | green | |
 | Words in a role prompt | agents/developer.md | 693 | 800 / 1500 | green | |
 | Words in a role prompt | agents/integrator.md | 711 | 800 / 1500 | green | |
 | Words in a role prompt | agents/reviewer.md | 463 | 800 / 1500 | green | |
-| Words in the lead's prompt | agents/supervisor.md | 770 | 1000 / 1500 | green | |
+| Words in the lead's prompt | agents/supervisor.md | 805 | 1000 / 1500 | green | |
 | Own skills | kit | 4 | 5 / 10 | green | |
 | MCP servers | kit | 0 | 2 / 4 | green | |
 | Similar paragraphs | kit | none | | green | |

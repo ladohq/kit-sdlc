@@ -32,14 +32,17 @@ states:
       committed. When the task is already in the "in progress" or "review" status, ask
       whether to move it back and to which status by an `ask_human` of its own, next to
       the one proposing to drop it, and move it only on their yes (`sdlc-settings`,
-      "Writing to the tracker").
+      "Writing to the tracker"). A skipped proposal to drop is asked again, since the
+      design cannot go on without it; a skipped status question leaves the status as it
+      is, and `design` says so.
     outcomes: {ready: design_ok, dropped: dropped}
   design_ok:
     gate: approval
     reads: [design]
     ask: >-
-      Approve the design: scope, scale, target branch and the openspec change? The
-      developer starts the code from it.
+      Approve the design: scope, scale, target branch and the openspec change? Open
+      questions under "Questions for the human" take the analyst's recommendation unless
+      your comment answers them otherwise. The developer starts the code from it.
     outcomes: {approved: build, rejected: design}
   build:
     agent: developer
@@ -49,8 +52,9 @@ states:
       Build the approved change (your `design` input) in the run's worktree, as your role
       describes, and bring its pull request up to date.
       On a visit after `design_ok` (the first, or after `redesign`) the note is the
-      human's answer there: a comment binds like the design; build the approved change
-      (after `redesign`, the revised one). On a visit after another step the note says
+      human's answer there: a comment binds like the design, and an open question of
+      `design` holds as the analyst's recommendation unless the comment answers it; build
+      the approved change (after `redesign`, the revised one). On a visit after another step the note says
       what to fix: the reviewer's `ledger` (fix every finding whose fate is "fix"), the
       human's reason for rejecting the merge at `merge_ok` (quote it at the top of
       `build-report` and fix it like a finding; when it is only that the review did not
