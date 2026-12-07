@@ -33,7 +33,8 @@ states:
       whether to move it back and to which status by an `ask_human` of its own, next to
       the one proposing to drop it, and move it only on their yes (`sdlc-settings`,
       "Writing to the tracker"). A skipped proposal to drop means the task stays: design
-      it. A skipped status question leaves the status as it is; say so in `design` and in
+      it, and list it under "Questions for the human" as "kept; to drop it, reject
+      `design_ok` saying so". A skipped status question leaves the status as it is; say so in `design` and in
       your note.
     outcomes: {ready: design_ok, dropped: dropped}
   design_ok:
@@ -86,7 +87,8 @@ states:
       the limit is rare.
       Done when every finding of this round has a verdict, a tier and a fate with its
       evidence, and `ledger` is written whole. Report `converged` when the stop criterion
-      of `review-loop` holds, or the human accepted the open findings, recorded in
+      of `review-loop` holds, or the human accepted the open findings, or skipped the
+      question on going without the external round (`review-loop`), recorded in
       `ledger` with the closing report; otherwise `changes`: note_summary is the round,
       the verdict and the counts by tier; note_body the findings the developer must fix,
       by ID.
@@ -96,8 +98,10 @@ states:
     reads: [ledger]
     ask: >-
       Archive the change and merge the pull request into its target branch, with the
-      findings the ledger leaves open? The integrator archives inside the pull request,
-      brings the target in, merges with a merge commit and updates the tracker.
+      findings the ledger leaves open? An open question the ledger or the supervisor
+      names takes the worker's recommendation unless your comment answers it otherwise.
+      The integrator archives inside the pull request, brings the target in, merges with
+      a merge commit and updates the tracker.
     outcomes: {approved: merge, rejected: build}
   merge:
     agent: integrator

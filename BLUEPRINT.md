@@ -143,9 +143,13 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   (the analyst: the design's "Questions for the human", seen at `design_ok`; a worker
   through the supervisor: in its step's artifact, named by the supervisor at the run's
   next gate), going on from its recommendation meanwhile; it asks again only when the
-  work cannot go on without it, saying so. Approving `design_ok` takes the analyst's
-  recommendation on each open question; the human answers one otherwise in the comment or
-  the reason for rejecting. A skipped proposal to drop the task means it stays; a skipped
+  work cannot go on without it, saying so. A skipped question that asks for a yes before
+  an action hard to undo (a write, a commit, closing or discarding work, a reassignment, a
+  merge around a refusal) is a no: the action stays undone. Approving the next gate
+  (`design_ok`, `merge_ok`) takes the agent's recommendation on each open question; the
+  human answers one otherwise in the comment or the reason for rejecting. A skipped leave
+  to go without the external review round is no leave: the human decides it at
+  `merge_ok`. A skipped proposal to drop the task means it stays; a skipped
   question on a dropped task's status leaves the status as it is. A text message to the
   human only informs. The analyst asks the human
   directly; the developer, the reviewer and the integrator still ask the supervisor,
@@ -275,10 +279,10 @@ design. On its first visit it runs the cleanup lens on its own diff before `read
 | `integrator` | role | R9, R10, R11, R12, R16 | Other rights (archive, merge, tracker writes) and a fresh context after the long review loop; follows the merge routine with its known traps. |
 | `task` | flow | R1, R4 | One run per task; LADO keeps its state, so it resumes after any stop. |
 | `task.design` | work step | R3, R5, R7, R11, R14, R16 | Takes the task ("in progress"; assigns it through `tracker`, or asks the human to), checks it is still relevant (`dropped` otherwise), proposes the scale, writes the openspec change, and for full the design doc and plan; names the target branch (base or epic) and checks `.lado/sdlc.md` is on it, and that the code host's CLI of **Git** runs and is logged in. Reads `build-report` on a return. Produces `design`. |
-| `task.design_ok` | gate | R5, R6 | Code starts only on the human's approval of scope, scale and design. Reads `design`. |
-| `task.build` | work step | R8, R11, R13 | TDD and the change; the cleanup lens on the first visit; the project's checks; push; the pull request, its link in the tracker, "review" on the last PR; changed or removed existing tests listed in `build-report`. `redesign` when the work needs a scope change. Reads `design`, `ledger`. Produces `build-report`. |
+| `task.design_ok` | gate | R5, R6, R14 | Code starts only on the human's approval of scope, scale and design. Reads `design`. |
+| `task.build` | work step | R8, R11, R13, R14 | TDD and the change; the cleanup lens on the first visit; the project's checks; push; the pull request, its link in the tracker, "review" on the last PR; changed or removed existing tests listed in `build-report`. `redesign` when the work needs a scope change. Reads `design`, `ledger`. Produces `build-report`. |
 | `task.review` | work step | R8, R13 | Local review pass, external round with a delta, findings ledger, check against the spec, the closing report with its metrics line on `converged`; `max_visits: 6` (the first local round, a local round after its fixes, up to 2 external rounds and a re-entry after `merge_ok` or `conflicts`; the limit is a rare stop, not a step of an ordinary run). Reads `design`, `build-report`. Produces `ledger`. |
-| `task.merge_ok` | gate | R6, R9, R10 | The archive and the merge to the base branch are hard to undo (stage deploys from it on Clens). Approving means "archive and merge" with the ledger's open findings. Reads `ledger`. |
+| `task.merge_ok` | gate | R6, R9, R10, R14 | The archive and the merge to the base branch are hard to undo (stage deploys from it on Clens). Approving means "archive and merge" with the ledger's open findings, taking the worker's recommendation on an open question. Reads `ledger`. |
 | `task.merge` | work step | R3, R9, R10, R11 | Archives the openspec change inside the PR (`openspec-changes`), brings the base in, merges with a merge commit, checks by state, cleans up, does the project's **After the merge** for its target through `tracker` (nothing when the section or its part is missing), and says in its note what it did and did not; `conflicts` back to build when the change cannot be archived (files restored, nothing merged), bringing the target in conflicts in a file other than the changelog (a conflict only in the changelog it resolves itself, keeping both sides, and merges with no second `merge_ok`: R10) or a local check is red for a cause in the work; a red CI after the push leaves the pushed merge: `conflicts` for a cause in the work, the supervisor otherwise. Pushes to the pull request's branch as the developer does. Reads `design`, `ledger`. |
 | `sdlc-settings` | skill | R2, R10, R11, R14, R16 | The format of `.lado/sdlc.md` (with the optional section **After the merge** and its neutral example: comment, status, label, field) and how every role reads it, how every role talks to the human (a question by card, one call per question; a skipped one stays open for the next gate; a defect's cause before its options), and the routine of writes to the tracker ("Writing to the tracker"): what the roles ask `tracker` for, by meaning, and what the human does by hand when `tracker` lacks an action; one place instead of five roles. |
 | `openspec-changes` | skill | R3, R9, R16 | How to create, validate and archive a change compatibly with the project's archive (analyst, developer, reviewer, integrator); undoing a pushed archive when a fix after it changes the spec; the change named by its meaning, with its `Task:` line. |
@@ -299,7 +303,7 @@ Reverse check:
   `task.merge_ok`, `task.merge`, `sdlc-settings`. R11: `analyst`, `task.design`, `task.build`,
   `task.merge`, `tracker`, `sdlc-settings`. R12: the four roles. R13: `engineering-rules`, `review-loop`,
   `developer`, `reviewer`. R14: `sdlc-settings`, `supervisor`, `analyst`,
-  `task.design`. R15: section 5. R16:
+  `task.design`, `task.design_ok`, `task.build`, `task.merge_ok`. R15: section 5. R16:
   `sdlc-settings`, `tracker`, `supervisor`, `analyst`, `integrator`, `openspec-changes`.
 
 ## 4. Complexity budget
@@ -312,9 +316,9 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
 | Work steps in a flow | flows/task.yaml | 4 | 5 / 8 | green | |
 | Gates in a flow | flows/task.yaml | 2 | 2 / 3 | green | |
 | Words in a role prompt | agents/analyst.md | 800 | 800 / 1500 | green | |
-| Words in a role prompt | agents/developer.md | 693 | 800 / 1500 | green | |
+| Words in a role prompt | agents/developer.md | 705 | 800 / 1500 | green | |
 | Words in a role prompt | agents/integrator.md | 711 | 800 / 1500 | green | |
-| Words in a role prompt | agents/reviewer.md | 463 | 800 / 1500 | green | |
+| Words in a role prompt | agents/reviewer.md | 475 | 800 / 1500 | green | |
 | Words in the lead's prompt | agents/supervisor.md | 805 | 1000 / 1500 | green | |
 | Own skills | kit | 4 | 5 / 10 | green | |
 | MCP servers | kit | 0 | 2 / 4 | green | |
@@ -377,6 +381,7 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
 | 2026-12-07 | 0.8.0 | R14: one `ask_human` per question, a round is several calls (analyst for every task size, the dropped task's status as its own card, the supervisor relaying a worker's questions) | task LAD-375 (found designing LAD-368); kit-reports/sdlc-0.7.0-2026-12-07.md F5.1, F7.1; triage of `improve/sdlc-8` answer 1 |
 | 2026-12-07 | 0.8.0 | R14: a skipped or dismissed question stays open and goes with the agent's recommendation to the next gate (`sdlc-settings`; `design` is done when every question is answered or skipped) | kit-reports/sdlc-0.7.0-2026-12-07.md F3.1; triage answers 2–3 (the human uses Skip to close a card, not to agree) |
 | 2026-12-07 | 0.8.0 | R14: the skip rule on every path: going on from the recommendation (also for dependent questions), a worker's skipped question named by the supervisor at the next gate, approving `design_ok` takes the recommendations, a skipped drop proposal keeps the task, a skipped status question leaves the status; `review-loop` says "leave out" for a round the human waives | kit-reports/sdlc-0.8.0-2026-12-07.md N7.1, N7.2, N3.1, N2.1, N5.1, N5.2; the human at `release_ok` of `improve/sdlc-8` ("довести Skip …; N6.1 оставить") |
+| 2026-12-07 | 0.8.0 | R14: a skipped yes before an action hard to undo is a no; approving `merge_ok` takes a worker's recommendation; open questions in `build-report` and `ledger` (the integrator in its note); a skipped leave for the external round goes to `merge_ok`; a skipped drop is listed as "kept" | kit-reports/sdlc-0.8.0-2026-12-07.md visit 2: V12.1, V5.1, V2.1, V7.1, V3.1, V6.1 |
 
 Plan of versions (R15), revisited after v1 works on Clens:
 - **v1** (this blueprint): R1–R16, flow `task`.

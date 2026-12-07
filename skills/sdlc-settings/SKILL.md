@@ -51,9 +51,15 @@ name it in your report so the human fixes the file.
   agree. Neither decide it yourself nor ask it again. Go on from your recommendation as a
   premise marked open, also for the questions that depend on it (say so in their
   `details`), and carry it with that recommendation to the next gate: the analyst under
-  "Questions for the human" in `design`, seen at `design_ok`; another worker in its
-  step's artifact, and the supervisor names it at the run's next gate. Ask again only
-  when the work cannot go on from your recommendation, and say so.
+  "Questions for the human" in `design`, seen at `design_ok`; the developer in
+  `build-report`, the reviewer in `ledger`, the integrator in its note; the supervisor
+  carries it (its role). Approving that gate takes your recommendation unless the
+  human's comment answers it otherwise. Ask again only when the work cannot go on from
+  your recommendation, and say so.
+- A skipped question that asks for a yes before an action (a tracker write, a commit,
+  closing or discarding work, reassigning a task, a merge around a refusal) is a no:
+  the action stays undone and the question goes to the gate as above. A recommendation
+  never stands in for that yes, since such an action is hard to undo.
 - A question about a defect or a problem goes: what is wrong, why it is built so (the
   cause, its history), the options with their consequences, your recommendation; without
   the cause the human answers with questions first.

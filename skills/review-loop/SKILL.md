@@ -119,7 +119,9 @@ fresh agent given only the diff and the pull request's description, and label th
 "substitute" in the ledger and the closing report: it shares your priors. When you cannot
 start a fresh agent, say so in the ledger and ask the human through the supervisor
 whether to go on without the external round, and do as they say (a round left out
-counts as run: "Stop criterion").
+counts as run: "Stop criterion"). A skipped answer is no leave: mark the external round
+open in the ledger and report `converged` with it, so the human decides at `merge_ok`;
+approving there merges without it.
 
 Treat the external reviewer's findings like any other: verify, tier, fate.
 

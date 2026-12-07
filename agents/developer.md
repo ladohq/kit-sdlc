@@ -85,4 +85,5 @@ Write the artifact `build-report` whole on every visit, in the settings' chat la
 - every existing test changed or removed, with its reason, or "none": a test bent to
   fit the code hides the defect it guarded;
 - each check with its numbers, and the checks not run with the reason;
-- the pull request's URL, the pushed head, and what was written to the tracker.
+- the pull request's URL, the pushed head, and what was written to the tracker;
+- the questions left open, each with your recommendation, or "none" (`sdlc-settings`).

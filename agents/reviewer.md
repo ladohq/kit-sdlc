@@ -49,6 +49,7 @@ Wait for the human's answer and record it in the ledger.
 Write the artifact `ledger` whole on every visit, in the settings' chat language: the
 ledger table of `review-loop`, one line per round, where the loop stands against the stop
 criterion (external rounds used of the cap), and, whenever you report `converged`, also
-on the human's acceptance of open findings, the closing report. The human decides the
+on the human's acceptance of open findings, the closing report; and the questions left
+open, each with your recommendation, or "none" (`sdlc-settings`). The human decides the
 merge from it and the integrator archives it, so a finding without its evidence is not
 finished.
