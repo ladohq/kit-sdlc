@@ -45,3 +45,13 @@
   F6.1 (the rule choosing review passes is in both `reviewer` and `review-loop`, and they
   differ), F6.2 (`merge.do` retells the integrator's rule for a cause outside the work),
   F9.1 ("**Comments**" in the integrator).
+- Findings of kit-reports/sdlc-0.8.0-2026-12-07.md (visit 3) left out of 0.8.0 (the human
+  approved the release at `release_ok` of `improve/sdlc-8`, 2026-12-07; R15: no real run
+  with Skip yet): W5.1 (a skipped yes before an action goes to a gate whose approval
+  "takes your recommendation"), W7.1 (a skipped "merge past the host's refusal" leaves
+  `merge` with no outcome), W5.2 (approving `merge_ok` takes the reviewer's advice to wait
+  for the external round, yet merges without it), W3.1 (`review.do` "or skipped"), R14
+  tracing rows (task.review, review-loop, developer, reviewer, integrator); missed earlier:
+  M8.1 (the analyst's `git reset --keep` after redesign over the developer's commits),
+  M5.1 (R11 names ">=0.30"), M9.1 (max_visits explained in `review.do`). Check W5.2 first
+  on a real run: it touches the merge.
