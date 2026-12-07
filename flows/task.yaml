@@ -32,9 +32,9 @@ states:
       committed. When the task is already in the "in progress" or "review" status, ask
       whether to move it back and to which status by an `ask_human` of its own, next to
       the one proposing to drop it, and move it only on their yes (`sdlc-settings`,
-      "Writing to the tracker"). A skipped proposal to drop is asked again, since the
-      design cannot go on without it; a skipped status question leaves the status as it
-      is, and `design` says so.
+      "Writing to the tracker"). A skipped proposal to drop means the task stays: design
+      it. A skipped status question leaves the status as it is; say so in `design` and in
+      your note.
     outcomes: {ready: design_ok, dropped: dropped}
   design_ok:
     gate: approval

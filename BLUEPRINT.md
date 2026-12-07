@@ -140,8 +140,13 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   with its own buttons, so a round is several calls, never numbered questions in one
   `details`. A question the human skips or dismisses stays open: the agent neither decides
   it nor asks again, but carries it with its recommendation to the next gate's questions
-  (the analyst: the design's "Questions for the human", seen at `design_ok`); it asks
-  again only when the work cannot go on without it, saying so. A text message to the
+  (the analyst: the design's "Questions for the human", seen at `design_ok`; a worker
+  through the supervisor: in its step's artifact, named by the supervisor at the run's
+  next gate), going on from its recommendation meanwhile; it asks again only when the
+  work cannot go on without it, saying so. Approving `design_ok` takes the analyst's
+  recommendation on each open question; the human answers one otherwise in the comment or
+  the reason for rejecting. A skipped proposal to drop the task means it stays; a skipped
+  question on a dropped task's status leaves the status as it is. A text message to the
   human only informs. The analyst asks the human
   directly; the developer, the reviewer and the integrator still ask the supervisor,
   which answers what it can and asks the human the rest by card. A question about a
@@ -371,6 +376,7 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
 | 2026-10-25 | 0.7.0 | R14: what the human must read comes with the question on its card, not as the last message before it (the blueprint only; `sdlc-settings` already says so) | kit-reports/sdlc-0.7.0-2026-10-25.md F5.3; the human at `release_ok` of `improve/sdlc-7` ("fix F5.2 and F5.3") |
 | 2026-12-07 | 0.8.0 | R14: one `ask_human` per question, a round is several calls (analyst for every task size, the dropped task's status as its own card, the supervisor relaying a worker's questions) | task LAD-375 (found designing LAD-368); kit-reports/sdlc-0.7.0-2026-12-07.md F5.1, F7.1; triage of `improve/sdlc-8` answer 1 |
 | 2026-12-07 | 0.8.0 | R14: a skipped or dismissed question stays open and goes with the agent's recommendation to the next gate (`sdlc-settings`; `design` is done when every question is answered or skipped) | kit-reports/sdlc-0.7.0-2026-12-07.md F3.1; triage answers 2–3 (the human uses Skip to close a card, not to agree) |
+| 2026-12-07 | 0.8.0 | R14: the skip rule on every path: going on from the recommendation (also for dependent questions), a worker's skipped question named by the supervisor at the next gate, approving `design_ok` takes the recommendations, a skipped drop proposal keeps the task, a skipped status question leaves the status; `review-loop` says "leave out" for a round the human waives | kit-reports/sdlc-0.8.0-2026-12-07.md N7.1, N7.2, N3.1, N2.1, N5.1, N5.2; the human at `release_ok` of `improve/sdlc-8` ("довести Skip …; N6.1 оставить") |
 
 Plan of versions (R15), revisited after v1 works on Clens:
 - **v1** (this blueprint): R1–R16, flow `task`.
