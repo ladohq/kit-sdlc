@@ -136,7 +136,13 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   attached artifact), not in an earlier message.
   *Source:* dump §6 rules 32, 35.
   A question to the human is a card (`ask_human`, with choices when there are some), from
-  any role; a text message to the human only informs. The analyst asks the human
+  any role, one call per question: LADO shows one agent's open questions as one card, each
+  with its own buttons, so a round is several calls, never numbered questions in one
+  `details`. A question the human skips or dismisses stays open: the agent neither decides
+  it nor asks again, but carries it with its recommendation to the next gate's questions
+  (the analyst: the design's "Questions for the human", seen at `design_ok`); it asks
+  again only when the work cannot go on without it, saying so. A text message to the
+  human only informs. The analyst asks the human
   directly; the developer, the reviewer and the integrator still ask the supervisor,
   which answers what it can and asks the human the rest by card. A question about a
   defect goes: what is wrong, why it is built so (the cause), the options with their
@@ -362,6 +368,8 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.7.0, 2026-10-25).
 | 2026-10-25 | 0.7.0 | `sdlc-settings` "Talking to the human": a question to the human only by card (`ask_human`, choices when there are some), a text message only informs; a question about a defect gives the cause before the options; the analyst's line matches | task LAD-146 S2 (remark #521), S3 (LAD-143, #1428 → #1434); triage answers 2–3 |
 | 2026-10-25 | 0.7.0 | Supervisor: at a gate or a loop limit its advice goes on LADO's card with `recommend`, no message of its own; `dependencies.lado: ">=0.42"` | task LAD-146 S4; triage answers 4–5 |
 | 2026-10-25 | 0.7.0 | R14: what the human must read comes with the question on its card, not as the last message before it (the blueprint only; `sdlc-settings` already says so) | kit-reports/sdlc-0.7.0-2026-10-25.md F5.3; the human at `release_ok` of `improve/sdlc-7` ("fix F5.2 and F5.3") |
+| 2026-12-07 | 0.8.0 | R14: one `ask_human` per question, a round is several calls (analyst for every task size, the dropped task's status as its own card, the supervisor relaying a worker's questions) | task LAD-375 (found designing LAD-368); kit-reports/sdlc-0.7.0-2026-12-07.md F5.1, F7.1; triage of `improve/sdlc-8` answer 1 |
+| 2026-12-07 | 0.8.0 | R14: a skipped or dismissed question stays open and goes with the agent's recommendation to the next gate (`sdlc-settings`; `design` is done when every question is answered or skipped) | kit-reports/sdlc-0.7.0-2026-12-07.md F3.1; triage answers 2–3 (the human uses Skip to close a card, not to agree) |
 
 Plan of versions (R15), revisited after v1 works on Clens:
 - **v1** (this blueprint): R1–R16, flow `task`.
