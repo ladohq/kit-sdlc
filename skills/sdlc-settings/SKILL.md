@@ -41,11 +41,16 @@ name it in your report so the human fixes the file.
 
 - Write everything the human reads in the chat language of **Languages**: messages,
   questions, notes, artifacts meant for them, and short progress lines too.
-- Ask the human a question only with `ask_human`, with choices when there are some,
-  never as a text message: a question in a message does not show in LADO's UI as one,
-  so it waits unseen. `send_message` to the human only informs. A worker that reaches
+- Ask the human a question only with `ask_human`, one call per question (LADO shows one
+  agent's open questions as one card), with choices when there are some, never as a
+  text message: a question in a message does not show in LADO's UI as one, so it waits
+  unseen. `send_message` to the human only informs. A worker that reaches
   the human through the supervisor still asks the supervisor, which asks the human by
   card.
+- A question the human skips or dismisses stays open: Skip closes the card, it does not
+  agree. Neither decide it yourself nor ask it again; carry it with your recommendation
+  into the next gate's questions (the analyst: "Questions for the human" in `design`,
+  seen at `design_ok`). Ask again only when the work cannot go on without it, and say so.
 - A question about a defect or a problem goes: what is wrong, why it is built so (the
   cause, its history), the options with their consequences, your recommendation; without
   the cause the human answers with questions first.

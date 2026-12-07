@@ -21,16 +21,18 @@ states:
       (its `build-report` says what cannot be built as approved); quote either reason at
       the top of `design`. Revise the committed change, not a version from memory, and write
       `design` whole again.
-      Done when the human has answered every question you asked, the change's files are
+      Done when every question you asked is answered or skipped (a skipped or dismissed one
+      stands with your recommendation under "Questions for the human" in `design`, as
+      `sdlc-settings` says), the change's files are
       committed on the run's branch, `openspec validate <change> --strict` passes and
       `design` holds them. Report `ready`: note_summary is the key, the scale and the
       change's one-line summary; note_body what changed since the last visit and the
       engineering decisions you took for the record. Report `dropped` only when the human
       agreed the task is no longer wanted; `design` then says why, and nothing new is
-      committed. When the task is already in the "in progress" or "review" status, ask,
-      on the `ask_human` card where you propose dropping it, whether to move it back and
-      to which status, and move it only on their yes (`sdlc-settings`, "Writing to
-      the tracker").
+      committed. When the task is already in the "in progress" or "review" status, ask
+      whether to move it back and to which status by an `ask_human` of its own, next to
+      the one proposing to drop it, and move it only on their yes (`sdlc-settings`,
+      "Writing to the tracker").
     outcomes: {ready: design_ok, dropped: dropped}
   design_ok:
     gate: approval

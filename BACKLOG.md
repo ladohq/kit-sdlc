@@ -33,9 +33,15 @@
   the run to `build` with no rule for the developer. Fix once a real run hits it (R15): a
   refused archive because the name is taken is `conflicts`; in `build` the developer renames
   the change to another of the same meaning.
-- The analyst's prompt is at 800 of 800 words (green limit) after 0.7.0
+- The analyst's prompt is at 800 of 800 words (green limit) after 0.7.0 (799 after 0.8.0)
   (kit-reports/sdlc-0.7.0-2026-10-25.md): the next change to `agents/analyst.md` moves
   text into a skill rather than adding to the role.
 - Check on the first real `task` run with a conflict only in CHANGELOG after `merge_ok`
   (LAD-146, S1 of 0.7.0): no second `merge_ok`, and the merge commit keeps both sides'
   CHANGELOG entries.
+- Findings of kit-reports/sdlc-0.7.0-2026-12-07.md left out of 0.8.0 (triage of
+  `improve/sdlc-8`, 2026-12-07: rule freeze R15, found by the critic, not by a real run):
+  F4.1 (`merge_ok` shows only `ledger`, not the pull request, its checked head and target),
+  F6.1 (the rule choosing review passes is in both `reviewer` and `review-loop`, and they
+  differ), F6.2 (`merge.do` retells the integrator's rule for a cause outside the work),
+  F9.1 ("**Comments**" in the integrator).
