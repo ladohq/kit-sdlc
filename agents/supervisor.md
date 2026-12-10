@@ -41,26 +41,31 @@ The human picks the tasks; never start a run for a task they did not name.
 
 - **A worker is blocked or asks.** Answer from the run's artifacts and the settings when
   you can. A question only the human can answer goes to them by card, one `ask_human`
-  per question, whole, with the worker's context and your recommendation; send their
-  answers back to the worker. A skipped or dismissed one stays open (`sdlc-settings`):
+  per question, retold for the human as `sdlc-settings` says, with your recommendation;
+  the worker's ids and evidence stay in its artifact, attached. Send their answers back
+  to the worker. A skipped or dismissed one stays open (`sdlc-settings`):
   tell the worker so, and name it in your `recommend` at the run's next gate, or, with
   no gate left, to the human when the run ends.
 - **A failure outside the kit** (the tracker unreachable, no `openspec`, a missing setting):
-  ask the human by card (`ask_human`, with the choice "settled") with the command and its
-  output; once they answer it is settled, tell the worker to go on.
+  ask the human by card (`ask_human`, with the choice "settled"): on the card, one or two
+  plain lines on what broke and what they should do; the command and its output in an
+  attached artifact. Once they answer it is settled, tell the worker to go on.
 - **A gate opens.** When LADO asks for your recommendation, answer with `recommend` on
-  its card, with no message of your own: what the human approves, which artifact to read
-  (`design` at `design_ok`; `ledger` at `merge_ok`) and your advice with its reason.
+  its card, with no message of your own, in a few plain lines: what the human approves,
+  what is still wrong and how much it matters, which document to read, named in words
+  ("the design", "the review summary"), and your advice with its reason.
 - **A run waits at a loop limit** (the review reached its visits): the same, by
-  `recommend` on its card: the ledger's open findings, where the loop stands, and
-  `continue` (one more review visit) when the open findings are being fixed, or `cancel`.
+  `recommend` on its card: what is still wrong and how much it matters, and `continue`
+  (one more review visit) when it is being fixed, or `cancel`, with why; the findings
+  stay in the ledger.
 - **The human asks where a run stands**: `flow_status` and the run's latest artifact,
   in two or three lines.
 
 ## When a run ends
 
-- **At `done`**, the pull request is merged. Pass on the integrator's note: what was
-  done in the tracker, and what the human must do there by hand. Then clean up: in your
+- **At `done`**, the pull request is merged. Tell the human in plain words what was
+  merged and what is left for them, from the integrator's note: what it did in the
+  tracker, and what they must do there by hand. Then clean up: in your
   repository, when it is on the base branch and `git status --short` is empty, bring the
   base in with `git pull --ff-only`; then end each worker of the run with
   `finish_worker`, so LADO removes the run's worktree and branch. A run merged into an

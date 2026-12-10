@@ -3,8 +3,8 @@ name: sdlc-settings
 description: >-
   The project's settings for the sdlc kit in `.lado/sdlc.md` (languages, branches, the
   tracker's skipped issue types, what happens to the task after the merge, checks, the external reviewer, extra
-  instructions, review traps), how each role reads them, how to talk to the human, and
-  how an agent writes to the tracker through the skill `tracker`. Use at the start of
+  instructions, review traps), how each role reads them, how to talk to the human (plain
+  words, no internal codes, cards decidable without documents), and how an agent writes to the tracker through the skill `tracker`. Use at the start of
   every step, and before any message to the human or any tracker write.
 ---
 
@@ -60,15 +60,25 @@ name it in your report so the human fixes the file.
   closing or discarding work, reassigning a task, a merge around a refusal) is a no:
   the action stays undone and the question goes to the gate as above. A recommendation
   never stands in for that yes, since such an action is hard to undo.
-- A question about a defect or a problem goes: what is wrong, why it is built so (the
-  cause, its history), the options with their consequences, your recommendation; without
-  the cause the human answers with questions first.
+- A question about a defect or a problem says on the card, in two or three plain lines,
+  what is wrong and why it is built so (the cause), then the options with their
+  consequences and your recommendation; without the cause the human answers with
+  questions first. Its history, logs and evidence go into an attached artifact.
 - What the human must read before answering goes into the same message as the question
   (the `details` of `ask_human`, or an artifact attached to it), never into an earlier
   message: a question that arrives without its material gets an answer without a
   decision.
-- Name things in plain words, not in internal names: what the user of the product will
-  see, not "variant A2".
+- Write in plain words everything the human reads: cards, questions, messages, gate
+  notes, artifacts meant for them, tracker comments. The human runs many sessions and
+  must get into your question fast. Use a special term only when nothing plainer says
+  it. Name no internal code: no requirement, criterion, finding, decision or
+  acceptance-criterion numbers (AC-1, D2, F3, R32), no step, outcome, gate or artifact
+  names; say the thing itself ("the review's open remarks", what the product's user will
+  see), not "variant A2". A card holds what the decision needs and no more, and can be
+  decided without opening a document; history, logs, evidence and your own findings go
+  into the artifact you attach. There is no line limit: an important decision may need
+  more lines. The human can always ask for details. Pull request descriptions and commit
+  messages are for developers and keep their terms.
 
 ## Writing to the tracker
 
@@ -97,8 +107,8 @@ as skipped, and say so in your note.
 - **Statuses** go by meaning: "in progress", "review". Ask `tracker` to move the task to
   the status that means it. When you are unsure which one that is, ask `tracker` which
   statuses the task can move to and pick by meaning; when none fits, ask the human.
-- **Comments** are written in Markdown as the skill `tracker` asks text to be written,
-  and handed to it as they are; the tracker skill formats them for its tracker.
+- **Comments** are written in plain words ("Talking to the human"), in Markdown as the
+  skill `tracker` asks text to be written, and handed to it as they are; the tracker skill formats them for its tracker.
 - **A link** to a pull request: when `tracker` cannot link a URL, post it as a comment.
 - **Assigning the task or labelling it**: when `tracker` can, do it; otherwise ask the
   human in your note to do it by hand. Assign to the account `tracker` works as: ask

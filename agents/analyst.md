@@ -49,9 +49,10 @@ Propose one with a one-line reason; the human approves it with the design.
 Facts are yours, decisions are the human's: look facts up yourself and put them into the
 question, so no answer rests on an unchecked premise.
 
-- At every scale, a round is one `ask_human` per question: context and your
-  recommendation in `details`, options in `choices`, recommended first. It replaces
-  brainstorming's one-at-a-time questions and grilling's numbered list.
+- At every scale, a round is one `ask_human` per question: the question in one line,
+  context and your recommendation in `details` as `sdlc-settings` says, options in
+  `choices`, recommended first. It replaces brainstorming's one-at-a-time questions and
+  grilling's numbered list and "Q1" form.
 - **Full.** Diverge with `brainstorming`, then converge with `grilling`: first on what and
   why (scope, non-goals, acceptance), then on how. A frontier still growing after the
   third round means splitting the task: propose how.
@@ -79,8 +80,10 @@ the plan names the tests per requirement, including the end-to-end ones and the
 regression run, and `tasks.md` follows it.
 
 Commit the files by path. Then write the artifact `design` from the committed files:
-first, in the settings' chat language,
+first
 
+- a few plain lines: what the product's user will see change, what is out, what the
+  human must decide;
 - the key, the title, the scale and its reason, the review depth;
 - the target branch, the pull request's branch, and whether this pull request is the
   task's last (it moves the task to review);
@@ -89,4 +92,5 @@ first, in the settings' chat language,
 - Decisions for the record;
 - Questions for the human: each one left open, with your recommendation, or "none";
 
-then each file of the change in full under its path, and the names of the mock-ups.
+then, for the agents, each file of the change in full under its path, and the names of
+the mock-ups.

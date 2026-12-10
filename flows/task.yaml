@@ -26,24 +26,25 @@ states:
       `sdlc-settings` says), the change's files are
       committed on the run's branch, `openspec validate <change> --strict` passes and
       `design` holds them. Report `ready`: note_summary is the key, the scale and the
-      change's one-line summary; note_body what changed since the last visit and the
-      engineering decisions you took for the record. Report `dropped` only when the human
+      change's one-line summary; note_body, in plain words, what changed since the last
+      visit, what changes for the product's user, what is out and what the human
+      decides; the engineering decisions stay in `design`. Report `dropped` only when the human
       agreed the task is no longer wanted; `design` then says why, and nothing new is
       committed. When the task is already in the "in progress" or "review" status, ask
       whether to move it back and to which status by an `ask_human` of its own, next to
       the one proposing to drop it, and move it only on their yes (`sdlc-settings`,
       "Writing to the tracker"). A skipped proposal to drop means the task stays: design
-      it, and list it under "Questions for the human" as "kept; to drop it, reject
-      `design_ok` saying so". A skipped status question leaves the status as it is; say so in `design` and in
+      it, and list it under "Questions for the human" as "kept; to drop it, reject the
+      design and say so". A skipped status question leaves the status as it is; say so in `design` and in
       your note.
     outcomes: {ready: design_ok, dropped: dropped}
   design_ok:
     gate: approval
     reads: [design]
     ask: >-
-      Approve the design: scope, scale, target branch and the openspec change? Open
-      questions under "Questions for the human" take the analyst's recommendation unless
-      your comment answers them otherwise. The developer starts the code from it.
+      Approve the design: what changes, how big the change is and which branch it goes
+      to? An open question takes the recommendation given with it unless your comment
+      answers it otherwise. Coding starts from this design.
     outcomes: {approved: build, rejected: design}
   build:
     agent: developer
@@ -54,8 +55,8 @@ states:
       describes, and bring its pull request up to date.
       On a visit after `design_ok` (the first, or after `redesign`) the note is the
       human's answer there: a comment binds like the design, and an open question of
-      `design` holds as the analyst's recommendation unless the comment answers it; build
-      the approved change (after `redesign`, the revised one). On a visit after another step the note says
+      `design` holds as `sdlc-settings` says; build the approved change (after
+      `redesign`, the revised one). On a visit after another step the note says
       what to fix: the reviewer's `ledger` (fix every finding whose fate is "fix"), the
       human's reason for rejecting the merge at `merge_ok` (quote it at the top of
       `build-report` and fix it like a finding; when it is only that the review did not
@@ -89,19 +90,20 @@ states:
       evidence, and `ledger` is written whole. Report `converged` when the stop criterion
       of `review-loop` holds, or the human accepted the open findings, or skipped the
       question on going without the external round (`review-loop`), recorded in
-      `ledger` with the closing report; otherwise `changes`: note_summary is the round,
-      the verdict and the counts by tier; note_body the findings the developer must fix,
-      by ID.
+      `ledger` with the closing report: note_summary says in plain words whether the
+      change is ready to merge; note_body a few plain lines on what was found and fixed
+      and what stays open with its risk, no ids. Otherwise report `changes`: note_summary
+      is the round, the verdict and the counts by tier; note_body the findings the
+      developer must fix, by ID.
     outcomes: {changes: build, converged: merge_ok}
   merge_ok:
     gate: approval
     reads: [ledger]
     ask: >-
-      Archive the change and merge the pull request into its target branch, with the
-      findings the ledger leaves open? An open question the ledger or the supervisor
-      names takes the worker's recommendation unless your comment answers it otherwise.
-      The integrator archives inside the pull request, brings the target in, merges with
-      a merge commit and updates the tracker.
+      Merge the pull request into its target branch, with the review's open remarks? An
+      open question takes the recommendation given with it unless your comment answers
+      it otherwise. On your yes the change is merged and the task is updated in the
+      tracker.
     outcomes: {approved: merge, rejected: build}
   merge:
     agent: integrator

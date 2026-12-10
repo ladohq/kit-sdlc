@@ -328,18 +328,18 @@ Reverse check:
 
 ## 4. Complexity budget
 
-Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
+Counted by the `kit-budget` script on the built kit (sdlc 0.9.0, 2026-12-10).
 
 | Measure | Where | Value | Green / yellow up to | Zone | Reason, when not green |
 |---|---|---|---|---|---|
 | Worker roles (not supervisor) | kit | 4 | 3 / 5 | yellow | R12, R4: the human asked for specialised roles; a run keeps one worker per role, so with three roles the developer would carry the whole review loop's context into archive and merge, and merging and tracker writes are rights the developer does not otherwise need. |
 | Work steps in a flow | flows/task.yaml | 4 | 5 / 8 | green | |
 | Gates in a flow | flows/task.yaml | 2 | 2 / 3 | green | |
-| Words in a role prompt | agents/analyst.md | 800 | 800 / 1500 | green | |
+| Words in a role prompt | agents/analyst.md | 829 | 800 / 1500 | yellow | R14: the plain lines for the human on top of `design` and the one-line question form are the analyst's own (it alone writes `design` and asks the design questions); the general rule stays in `sdlc-settings`. |
 | Words in a role prompt | agents/developer.md | 705 | 800 / 1500 | green | |
 | Words in a role prompt | agents/integrator.md | 711 | 800 / 1500 | green | |
-| Words in a role prompt | agents/reviewer.md | 475 | 800 / 1500 | green | |
-| Words in the lead's prompt | agents/supervisor.md | 805 | 1000 / 1500 | green | |
+| Words in a role prompt | agents/reviewer.md | 485 | 800 / 1500 | green | |
+| Words in the lead's prompt | agents/supervisor.md | 872 | 1000 / 1500 | green | |
 | Own skills | kit | 4 | 5 / 10 | green | |
 | MCP servers | kit | 0 | 2 / 4 | green | |
 | Similar paragraphs | kit | none | | green | |
