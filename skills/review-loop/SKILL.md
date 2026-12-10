@@ -149,8 +149,8 @@ precision pass on the delta and an external round within the cap.
 Rendered from the ledger, for the human's merge decision and the archive. It begins with
 a few plain lines for the human, put at the top of the ledger, since the human decides
 the merge from them (`sdlc-settings`, "Talking to the human"): what was checked, what
-stays open and why that is acceptable, and the pull request's link. The rest stays where
-the ledger puts it, for the agents and the archive:
+stays open with its risk and whether the human must decide it, and the pull request's
+link. The rest stays where the ledger puts it, for the agents and the archive:
 - one line of metrics: rounds (local, external, substitute); findings confirmed and
   refuted by source (local, external); findings the review made in code the developer's
   cleanup changed;

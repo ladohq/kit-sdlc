@@ -102,8 +102,9 @@ states:
     ask: >-
       Merge the pull request into its target branch, with the review's open remarks? An
       open question takes the recommendation given with it unless your comment answers
-      it otherwise. On your yes the change is merged and the task is updated in the
-      tracker.
+      it otherwise. On your yes the project's specs are updated in the pull request, the
+      latest target branch is brought in, the pull request is merged, and the task is
+      updated as the project's settings say.
     outcomes: {approved: merge, rejected: build}
   merge:
     agent: integrator

@@ -60,25 +60,25 @@ name it in your report so the human fixes the file.
   closing or discarding work, reassigning a task, a merge around a refusal) is a no:
   the action stays undone and the question goes to the gate as above. A recommendation
   never stands in for that yes, since such an action is hard to undo.
-- A question about a defect or a problem says on the card, in two or three plain lines,
-  what is wrong and why it is built so (the cause), then the options with their
-  consequences and your recommendation; without the cause the human answers with
-  questions first. Its history, logs and evidence go into an attached artifact.
+- A question about a defect or a problem says on the card, in a few plain lines, what
+  is wrong and why it is built so (the cause), then the options with their consequences
+  and your recommendation; without the cause the human answers with questions first.
 - What the human must read before answering goes into the same message as the question
   (the `details` of `ask_human`, or an artifact attached to it), never into an earlier
   message: a question that arrives without its material gets an answer without a
   decision.
 - Write in plain words everything the human reads: cards, questions, messages, gate
-  notes, artifacts meant for them, tracker comments. The human runs many sessions and
-  must get into your question fast. Use a special term only when nothing plainer says
-  it. Name no internal code: no requirement, criterion, finding, decision or
-  acceptance-criterion numbers (AC-1, D2, F3, R32), no step, outcome, gate or artifact
-  names; say the thing itself ("the review's open remarks", what the product's user will
+  notes, tracker comments, and the plain lines that head the documents they decide on.
+  The human runs many sessions and must get into your question fast. Use a special term
+  only when nothing plainer says it. There, name no internal code: no requirement,
+  criterion, finding, decision or acceptance-criterion numbers (AC-1, D2, F3, R32), no
+  step, outcome, gate or artifact names; say the thing itself ("the review's open remarks", what the product's user will
   see), not "variant A2". A card holds what the decision needs and no more, and can be
   decided without opening a document; history, logs, evidence and your own findings go
   into the artifact you attach. There is no line limit: an important decision may need
-  more lines. The human can always ask for details. Pull request descriptions and commit
-  messages are for developers and keep their terms.
+  more lines. The human can always ask for details. Below a document's plain lines, its
+  parts for the agents keep their numbers and terms (the acceptance criteria of `design`,
+  the ids of `ledger`), and so do pull request descriptions and commit messages.
 
 ## Writing to the tracker
 

@@ -146,7 +146,7 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   a worker's question, finding or a command's output for the human, never passes it on
   as it came. The documents the human decides on begin with a few plain lines: the design
   with what changes for the product's user, what is out and what the human must decide;
-  the review's ledger with what was checked, what stays open and why that is acceptable,
+  the review's ledger with what was checked, what stays open with its risk and whether the human must decide it,
   and the pull request's link. The same plain words hold for comments in the tracker,
   which people outside the session read; the pull request's description and commit
   messages stay written for developers. *Source:* the human, triage of `improve/sdlc-9`
@@ -335,11 +335,11 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.9.0, 2026-12-10).
 | Worker roles (not supervisor) | kit | 4 | 3 / 5 | yellow | R12, R4: the human asked for specialised roles; a run keeps one worker per role, so with three roles the developer would carry the whole review loop's context into archive and merge, and merging and tracker writes are rights the developer does not otherwise need. |
 | Work steps in a flow | flows/task.yaml | 4 | 5 / 8 | green | |
 | Gates in a flow | flows/task.yaml | 2 | 2 / 3 | green | |
-| Words in a role prompt | agents/analyst.md | 829 | 800 / 1500 | yellow | R14: the plain lines for the human on top of `design` and the one-line question form are the analyst's own (it alone writes `design` and asks the design questions); the general rule stays in `sdlc-settings`. |
+| Words in a role prompt | agents/analyst.md | 830 | 800 / 1500 | yellow | R14: the plain lines for the human on top of `design` and the one-line question form are the analyst's own (it alone writes `design` and asks the design questions); the general rule stays in `sdlc-settings`. |
 | Words in a role prompt | agents/developer.md | 705 | 800 / 1500 | green | |
 | Words in a role prompt | agents/integrator.md | 711 | 800 / 1500 | green | |
-| Words in a role prompt | agents/reviewer.md | 485 | 800 / 1500 | green | |
-| Words in the lead's prompt | agents/supervisor.md | 872 | 1000 / 1500 | green | |
+| Words in a role prompt | agents/reviewer.md | 511 | 800 / 1500 | green | |
+| Words in the lead's prompt | agents/supervisor.md | 898 | 1000 / 1500 | green | |
 | Own skills | kit | 4 | 5 / 10 | green | |
 | MCP servers | kit | 0 | 2 / 4 | green | |
 | Similar paragraphs | kit | none | | green | |

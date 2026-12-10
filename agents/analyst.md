@@ -80,17 +80,14 @@ the plan names the tests per requirement, including the end-to-end ones and the
 regression run, and `tasks.md` follows it.
 
 Commit the files by path. Then write the artifact `design` from the committed files:
-first
+first, for the human, a few plain lines on what the product's user will see change and
+what is out, then "Questions for the human": each one left open, with your
+recommendation, or "none". Below them, for the agents:
 
-- a few plain lines: what the product's user will see change, what is out, what the
-  human must decide;
 - the key, the title, the scale and its reason, the review depth;
 - the target branch, the pull request's branch, and whether this pull request is the
   task's last (it moves the task to review);
 - the change's name, the scope and out of scope, the acceptance criteria numbered AC-1,
   AC-2, …;
 - Decisions for the record;
-- Questions for the human: each one left open, with your recommendation, or "none";
-
-then, for the agents, each file of the change in full under its path, and the names of
-the mock-ups.
+- each file of the change in full under its path, and the names of the mock-ups.
