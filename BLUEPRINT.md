@@ -120,7 +120,7 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   session does (now `tracker-jira-server`; another tracker kit with a skill of the same
   name fits as well), so `kit.yaml` declares it in `expects.skills` and the roles that use
   it name it in their `skills:`. `expects.skills` needs LADO 0.29 and `expects.commands`
-  (R3) LADO 0.30, so `kit.yaml` sets `dependencies.lado: ">=0.30"`
+  (R3) LADO 0.30; `kit.yaml` sets the version LADO needs for the whole kit (now `">=0.42"`, section 5, 0.7.0)
   (round 7: a LADO change made for this kit, released in LADO 0.29.0). *Source:* brief
   ("Known so far: the tracker"); dump §1.1, §6 rules 3–5; round 7 (B1).
 - **R12** Specialised roles, each good at one kind of work with its own rights: analyst,
@@ -135,6 +135,26 @@ in LADO session `kit-sdlc` (2026-10-09), cited as "session kit-sdlc".
   whatever they must read comes with the question, on its card (its `details` or an
   attached artifact), not in an earlier message.
   *Source:* dump §6 rules 32, 35.
+  What the human reads is written so that someone coming from another session gets it
+  quickly: plain words, a special term only when it is needed; no internal codes on a
+  card, in a question, a message or a gate note (requirement, criterion, finding or
+  decision numbers, step, outcome or artifact names), the thing said in words instead; a
+  card holds what the decision needs and no more, so it can be decided without opening
+  documents, and the rest (history, logs, evidence, the worker's own findings) goes into
+  the attached artifact; the human can always ask for details. No fixed line limit: an
+  important decision may need more lines, a simple one needs few. The supervisor retells
+  a worker's question, finding or a command's output for the human, never passes it on
+  as it came. The documents the human decides on begin with a few plain lines: the design
+  with what changes for the product's user, what is out and what the human must decide;
+  the review's ledger with what was checked, what stays open and why that is acceptable,
+  and the pull request's link. The same plain words hold for comments in the tracker,
+  which people outside the session read; the pull request's description and commit
+  messages stay written for developers. *Source:* the human, triage of `improve/sdlc-9`
+  (their experience of the kit's runs: cards full of codes such as D1, R32 and dense
+  technical text, read only after opening the artifacts and asking the agent to say it
+  simpler; answers: plain words in LADO and tracker comments, a plain summary on top of
+  the design and the ledger, no line limit, "the text must be clear so the human gets
+  into the question fast").
   A question to the human is a card (`ask_human`, with choices when there are some), from
   any role, one call per question: LADO shows one agent's open questions as one card, each
   with its own buttons, so a round is several calls, never numbered questions in one
@@ -275,18 +295,18 @@ design. On its first visit it runs the cleanup lens on its own diff before `read
 | `supervisor` | role (lead) | R1, R6, R14, R16 | Starts one run of `task` per tracker task the human names (the run named after its key, converted), in the human's language; answers blocked workers and asks the human the rest by card; gives its advice on the gate's card with `recommend`. |
 | `analyst` | role | R5, R7, R11, R12, R14, R16 | Takes the task in the tracker and runs the design dialogue with the human directly, by card (the other workers reach the human through the supervisor); writes documents only, never code. |
 | `developer` | role | R4, R8, R12, R13 | Builds from the approved artifacts with a fresh context; runs the cleanup lens on its diff before the first review; fixes what the review, a rejection or a conflict names. |
-| `reviewer` | role (read-only) | R8, R12, R13 | A fresh look the developer cannot give itself: fixes and cleanups introduce defects (dump §5 pattern 3). `read_only: true`: it shares the worktree with the developer, and the rule is the CLI's, not only the prompt's (R8). |
+| `reviewer` | role (read-only) | R8, R12, R13, R14 | A fresh look the developer cannot give itself: fixes and cleanups introduce defects (dump §5 pattern 3). `read_only: true`: it shares the worktree with the developer, and the rule is the CLI's, not only the prompt's (R8). |
 | `integrator` | role | R9, R10, R11, R12, R16 | Other rights (archive, merge, tracker writes) and a fresh context after the long review loop; follows the merge routine with its known traps. |
 | `task` | flow | R1, R4 | One run per task; LADO keeps its state, so it resumes after any stop. |
 | `task.design` | work step | R3, R5, R7, R11, R14, R16 | Takes the task ("in progress"; assigns it through `tracker`, or asks the human to), checks it is still relevant (`dropped` otherwise), proposes the scale, writes the openspec change, and for full the design doc and plan; names the target branch (base or epic) and checks `.lado/sdlc.md` is on it, and that the code host's CLI of **Git** runs and is logged in. Reads `build-report` on a return. Produces `design`. |
 | `task.design_ok` | gate | R5, R6, R14 | Code starts only on the human's approval of scope, scale and design. Reads `design`. |
 | `task.build` | work step | R8, R11, R13, R14 | TDD and the change; the cleanup lens on the first visit; the project's checks; push; the pull request, its link in the tracker, "review" on the last PR; changed or removed existing tests listed in `build-report`. `redesign` when the work needs a scope change. Reads `design`, `ledger`. Produces `build-report`. |
-| `task.review` | work step | R8, R13 | Local review pass, external round with a delta, findings ledger, check against the spec, the closing report with its metrics line on `converged`; `max_visits: 6` (the first local round, a local round after its fixes, up to 2 external rounds and a re-entry after `merge_ok` or `conflicts`; the limit is a rare stop, not a step of an ordinary run). Reads `design`, `build-report`. Produces `ledger`. |
+| `task.review` | work step | R8, R13, R14 | Local review pass, external round with a delta, findings ledger (beginning with a few plain lines and the pull request's link), check against the spec, the closing report with its metrics line on `converged`; `max_visits: 6` (the first local round, a local round after its fixes, up to 2 external rounds and a re-entry after `merge_ok` or `conflicts`; the limit is a rare stop, not a step of an ordinary run). Reads `design`, `build-report`. Produces `ledger`. |
 | `task.merge_ok` | gate | R6, R9, R10, R14 | The archive and the merge to the base branch are hard to undo (stage deploys from it on Clens). Approving means "archive and merge" with the ledger's open findings, taking the worker's recommendation on an open question. Reads `ledger`. |
 | `task.merge` | work step | R3, R9, R10, R11 | Archives the openspec change inside the PR (`openspec-changes`), brings the base in, merges with a merge commit, checks by state, cleans up, does the project's **After the merge** for its target through `tracker` (nothing when the section or its part is missing), and says in its note what it did and did not; `conflicts` back to build when the change cannot be archived (files restored, nothing merged), bringing the target in conflicts in a file other than the changelog (a conflict only in the changelog it resolves itself, keeping both sides, and merges with no second `merge_ok`: R10) or a local check is red for a cause in the work; a red CI after the push leaves the pushed merge: `conflicts` for a cause in the work, the supervisor otherwise. Pushes to the pull request's branch as the developer does. Reads `design`, `ledger`. |
-| `sdlc-settings` | skill | R2, R10, R11, R14, R16 | The format of `.lado/sdlc.md` (with the optional section **After the merge** and its neutral example: comment, status, label, field) and how every role reads it, how every role talks to the human (a question by card, one call per question; a skipped one stays open for the next gate; a defect's cause before its options), and the routine of writes to the tracker ("Writing to the tracker"): what the roles ask `tracker` for, by meaning, and what the human does by hand when `tracker` lacks an action; one place instead of five roles. |
+| `sdlc-settings` | skill | R2, R10, R11, R14, R16 | The format of `.lado/sdlc.md` (with the optional section **After the merge** and its neutral example: comment, status, label, field) and how every role reads it, how every role talks to the human (plain words without internal codes, a card that can be decided without opening documents, details in the attached artifact; a question by card, one call per question; a skipped one stays open for the next gate; a defect's cause before its options), and the routine of writes to the tracker ("Writing to the tracker"): what the roles ask `tracker` for, by meaning, and what the human does by hand when `tracker` lacks an action; one place instead of five roles. |
 | `openspec-changes` | skill | R3, R9, R16 | How to create, validate and archive a change compatibly with the project's archive (analyst, developer, reviewer, integrator); undoing a pushed archive when a fix after it changes the spec; the change named by its meaning, with its `Task:` line. |
-| `review-loop` | skill | R8, R13 | The human's `pr-converge` routine, provider-neutral: passes, verdicts, ledger, delta comment, stop rule, round caps by scale, closing report with its metrics line, false-green traps; its references hold the review lenses (breadth, precision, cleanup), written in the kit's own words from the review tools the human uses now (session artifact with their texts, round 6), never naming one CLI's commands. Project-specific traps (Clens's `.claude/pr-converge.md`) belong in the project's `.lado/sdlc.md`, not here. |
+| `review-loop` | skill | R8, R13, R14 | The human's `pr-converge` routine, provider-neutral: passes, verdicts, ledger, delta comment, stop rule, round caps by scale, closing report with its metrics line, false-green traps; its references hold the review lenses (breadth, precision, cleanup), written in the kit's own words from the review tools the human uses now (session artifact with their texts, round 6), never naming one CLI's commands. Project-specific traps (Clens's `.claude/pr-converge.md`) belong in the project's `.lado/sdlc.md`, not here. |
 | `engineering-rules` | skill | R13 | The history's general lessons (red test first, checks that can fail, evidence as numbers, git safety), shared by developer, reviewer and integrator. |
 | superpowers skills (brainstorming, writing-plans, test-driven-development, systematic-debugging, verification-before-completion) | dependency skills | R5, R7, R8 | The methods Comet Classic used; published, so declared in `dependencies.skills`, not copied. |
 | `grilling` | dependency skill | R7 | The human's grilling step at design. |
@@ -302,8 +322,8 @@ Reverse check:
   `task.build`, `review-loop`. R9: `task.merge_ok`, `task.merge`, `openspec-changes`, `git`. R10: `integrator`,
   `task.merge_ok`, `task.merge`, `sdlc-settings`. R11: `analyst`, `task.design`, `task.build`,
   `task.merge`, `tracker`, `sdlc-settings`. R12: the four roles. R13: `engineering-rules`, `review-loop`,
-  `developer`, `reviewer`. R14: `sdlc-settings`, `supervisor`, `analyst`,
-  `task.design`, `task.design_ok`, `task.build`, `task.merge_ok`. R15: section 5. R16:
+  `developer`, `reviewer`. R14: `sdlc-settings`, `supervisor`, `analyst`, `reviewer`, `review-loop`,
+  `task.design`, `task.design_ok`, `task.build`, `task.review`, `task.merge_ok`. R15: section 5. R16:
   `sdlc-settings`, `tracker`, `supervisor`, `analyst`, `integrator`, `openspec-changes`.
 
 ## 4. Complexity budget
@@ -382,6 +402,9 @@ Counted by the `kit-budget` script on the built kit (sdlc 0.8.0, 2026-12-07).
 | 2026-12-07 | 0.8.0 | R14: a skipped or dismissed question stays open and goes with the agent's recommendation to the next gate (`sdlc-settings`; `design` is done when every question is answered or skipped) | kit-reports/sdlc-0.7.0-2026-12-07.md F3.1; triage answers 2–3 (the human uses Skip to close a card, not to agree) |
 | 2026-12-07 | 0.8.0 | R14: the skip rule on every path: going on from the recommendation (also for dependent questions), a worker's skipped question named by the supervisor at the next gate, approving `design_ok` takes the recommendations, a skipped drop proposal keeps the task, a skipped status question leaves the status; `review-loop` says "leave out" for a round the human waives | kit-reports/sdlc-0.8.0-2026-12-07.md N7.1, N7.2, N3.1, N2.1, N5.1, N5.2; the human at `release_ok` of `improve/sdlc-8` ("довести Skip …; N6.1 оставить") |
 | 2026-12-07 | 0.8.0 | R14: a skipped yes before an action hard to undo is a no; approving `merge_ok` takes a worker's recommendation; open questions in `build-report` and `ledger` (the integrator in its note); a skipped leave for the external round goes to `merge_ok`; a skipped drop is listed as "kept" | kit-reports/sdlc-0.8.0-2026-12-07.md visit 2: V12.1, V5.1, V2.1, V7.1, V3.1, V6.1 |
+| 2026-12-10 | 0.9.0 | R14: plain words for the human — no internal codes on cards, questions, messages and gate notes; a card decidable without opening documents, details in the attached artifact, no line limit; the supervisor retells workers' questions, findings and command output; plain notes before `design_ok` and `merge_ok`; the same in tracker comments (`sdlc-settings`, `supervisor`, `analyst`, `reviewer`, `review-loop`, `task.yaml`) | the human in triage of `improve/sdlc-9` (experience of the kit's runs); kit-reports/sdlc-0.8.0-2026-12-10.md F7.1–F7.5, F7.8, F2.1, F2.2, F5.1, F9.1–F9.3 |
+| 2026-12-10 | 0.9.0 | R14: the design and the ledger begin with a few plain lines (the ledger with the pull request's link) | same; F7.6, F7.7, F4.1 |
+| 2026-12-10 | 0.9.0 | R11: the LADO version taken from `kit.yaml`, not a stale number; one place for the rule on approving a gate with open questions | same; F0.1, F6.1 |
 
 Plan of versions (R15), revisited after v1 works on Clens:
 - **v1** (this blueprint): R1–R16, flow `task`.
